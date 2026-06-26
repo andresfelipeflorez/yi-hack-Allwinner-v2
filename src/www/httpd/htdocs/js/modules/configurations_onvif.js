@@ -11,6 +11,14 @@ APP.configurations_onvif = (function($) {
         $(document).on("click", '#button-save', function(e) {
             saveConfigs();
         });
+        $(document).on("change", 'input[data-key="ONVIF_PROFILE_AUTO"]', function() {
+            updateOnvifProfileState();
+        });
+    }
+
+    function updateOnvifProfileState() {
+        var autoSync = $('input[data-key="ONVIF_PROFILE_AUTO"]').prop('checked');
+        $('select[data-key="ONVIF_PROFILE"]').prop('disabled', autoSync);
     }
 
     function fetchConfigs() {
@@ -27,9 +35,12 @@ APP.configurations_onvif = (function($) {
                 $.each(response, function(key, state) {
                     if (key == "ONVIF_PROFILE" || key == "ONVIF_NETIF" || key == "ONVIF_AUDIO_BC")
                         $('select[data-key="' + key + '"]').prop('value', state);
+                    else if (key == "ONVIF_PROFILE_AUTO")
+                        $('input[type="checkbox"][data-key="' + key + '"]').prop('checked', state !== 'no');
                     else
                         $('input[type="checkbox"][data-key="' + key + '"]').prop('checked', state === 'yes');
                 });
+                updateOnvifProfileState();
             },
             error: function(response) {
                 console.log('error', response);
@@ -46,7 +57,11 @@ APP.configurations_onvif = (function($) {
         saveStatusElem.text("Saving...");
 
         $('.configs-switch input[type="checkbox"]').each(function() {
-            configs[$(this).attr('data-key')] = $(this).prop('checked') ? 'yes' : 'no';
+            var key = $(this).attr('data-key');
+            if (key == "ONVIF_PROFILE_AUTO")
+                configs[key] = $(this).prop('checked') ? 'yes' : 'no';
+            else
+                configs[key] = $(this).prop('checked') ? 'yes' : 'no';
         });
 
         configs["ONVIF_PROFILE"] = $('select[data-key="ONVIF_PROFILE"]').prop('value');

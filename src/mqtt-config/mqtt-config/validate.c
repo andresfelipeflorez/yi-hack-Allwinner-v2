@@ -27,6 +27,7 @@ char *config_params[PARAM_NUM][PARAM_OPTIONS] = {
     { "system", "ONVIF", "bool", "", "", "" , "", "", "" },
     { "system", "ONVIF_WSDD", "bool", "", "", "" , "", "", "" },
     { "system", "ONVIF_PROFILE", "enum", "high", "low", "both" , "", "", "" },
+    { "system", "ONVIF_PROFILE_AUTO", "bool", "", "", "" , "", "", "" },
     { "system", "ONVIF_WM_SNAPSHOT", "bool", "", "", "" , "", "", "" },
     { "system", "ONVIF_NETIF", "string", "", "", "" , "", "", "" },
     { "system", "ONVIF_AUDIO_BC", "enum", "NONE", "G711", "AAC" , "", "", "" },

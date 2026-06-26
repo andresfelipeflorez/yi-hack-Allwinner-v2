@@ -46,4 +46,20 @@ diff -Naur onvif_simple_server.ori/wsd_simple_server.c onvif_simple_server/wsd_s
 +#define TEMPLATE_DIR "/tmp/sd/yi-hack/etc/wsd_simple_server"
  
  #define RECV_BUFFER_LEN 4096
+
+diff -Naur onvif_simple_server.ori/device_service.c onvif_simple_server/device_service.c
+--- onvif_simple_server.ori/device_service.c	2025-05-20 16:00:00.000000000 +0200
++++ onvif_simple_server/device_service.c	2025-06-26 00:00:00.000000000 +0200
+@@ -644,11 +644,8 @@
+     return cat("stdout", "device_service_files/GetDiscoveryMode.xml", 0);
+ }
  
+ int device_unsupported(const char *method)
+ {
+-    if (service_ctx.adv_fault_if_unknown == 1)
+-        send_action_failed_fault("device_service", -1);
+-    else
+-        send_empty_response("tds", (char *) method);
++    send_action_failed_fault("device_service", -1);
+     return -1;
+ }

@@ -32,6 +32,19 @@
                         </td>
                     </tr>
                     <tr class="row">
+                        <td>Sync ONVIF profile with RTSP stream</td>
+                        <td>
+                            <label class="switch small">
+                                <input type="checkbox" data-key="ONVIF_PROFILE_AUTO"/>
+                                <span class="slider round"></span>
+                                <span class="switch-text"></span>
+                            </label>
+                            <span class="switch-description">
+                                When enabled, ONVIF profiles follow the RTSP stream mode (high/low/both).
+                            </span>
+                        </td>
+                    </tr>
+                    <tr class="row">
                         <td>ONVIF Profile</td>
                         <td>
                             <div class="standard-select">
@@ -41,6 +54,9 @@
                                     <option value="both">Both</option>
                                 </select>
                             </div>
+                            <span class="switch-description">
+                                Override ONVIF profiles when sync with RTSP is disabled.
+                            </span>
                         </td>
                     </tr>
                     <tr class="row">

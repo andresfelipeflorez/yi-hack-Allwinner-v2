@@ -32,6 +32,10 @@ get_config()
 restart_rtsp()
 {
     $START_STOP_SCRIPT rtsp start
+    if [[ $(get_config ONVIF) == "yes" ]]; then
+        $START_STOP_SCRIPT onvif stop
+        $START_STOP_SCRIPT onvif start
+    fi
 }
 
 check_rtsp()
