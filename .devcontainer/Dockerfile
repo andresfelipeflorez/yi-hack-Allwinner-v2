@@ -1,19 +1,18 @@
-ARG VARIANT="debian-11"
-FROM mcr.microsoft.com/vscode/devcontainers/base:0-${VARIANT}
+# Yi Hack firmware build environment (amd64 / x86_64 host).
+# Platform is set in devcontainer.json (linux/amd64) for Apple Silicon + Rosetta.
+FROM mcr.microsoft.com/devcontainers/base:bookworm
 
-RUN export DEBIAN_FRONTEND=noninteractive               && \
-    apt-get update                                      && \
-    apt-get -y install --no-install-recommends             \
-      git wget unzip build-essential libtool bison         \
-      bisonc++ libbison-dev autoconf autotools-dev         \
-      automake libssl-dev zlib1g-dev libzzip-dev           \
-      flex libfl-dev yui-compressor closure-compiler       \
-      optipng jpegoptim libtidy5deb1 node-less sassc       \
-      sass-spec libhtml-tidy-perl libxml2-utils rsync cmake \
-      qemu-user-static pkg-config curl bzip2 file
+RUN export DEBIAN_FRONTEND=noninteractive \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends \
+    git wget unzip curl bzip2 file rsync cmake pkg-config \
+    build-essential libtool bison bisonc++ libbison-dev \
+    autoconf autotools-dev automake libssl-dev zlib1g-dev libzzip-dev \
+    flex libfl-dev qemu-user-static libxml2-utils yui-compressor \
+ && apt-get clean \
+ && rm -rf /var/lib/apt/lists/*
 
-# Download toolchain
-RUN git clone https://github.com/lindenis-org/lindenis-v536-prebuilt                                              && \
-    mkdir -p /opt/yi/toolchain-sunxi-musl                                                                         && \
-    cp -r lindenis-v536-prebuilt/gcc/linux-x86/arm/toolchain-sunxi-musl/toolchain /opt/yi/toolchain-sunxi-musl/
-
+RUN git clone --depth 1 https://github.com/lindenis-org/lindenis-v536-prebuilt \
+ && mkdir -p /opt/yi/toolchain-sunxi-musl \
+ && cp -r lindenis-v536-prebuilt/gcc/linux-x86/arm/toolchain-sunxi-musl/toolchain /opt/yi/toolchain-sunxi-musl/ \
+ && rm -rf lindenis-v536-prebuilt
